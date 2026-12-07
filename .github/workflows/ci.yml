@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # ---------- stage: test ----------
+  test_html:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "test_html"
+
+  test_js:
+    runs-on: ubuntu-latest
+    steps:
+        - run: echo "test_js"
+
+  # ---------- stage: build ----------
+  build:
+    runs-on: ubuntu-latest
+    needs: [test_html, test_js]
+    steps:
+      - run: echo "build"
+
+  # ---------- stage: deploy ----------
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "deploy"
