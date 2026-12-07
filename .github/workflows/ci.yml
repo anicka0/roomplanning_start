@@ -9,7 +9,22 @@ jobs:
   test_html:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "test_html"
+      - uses: actions/checkout@v7
+
+      - name: Validate HTML
+        run: |
+          curl -s -H "Content-Type: text/html; charset=utf-8" \
+            --data-binary @room_planning.html \
+            "https://validator.w3.org/nu/?out=json" \
+            -o result.json
+
+          if grep -q '"type":"error"' result.json; then
+            echo "HTML validation failed!"
+            grep -o '"message":"[^"]*"' result.json
+            exit 1
+          else
+            echo "HTML validation successful!"
+          fi
 
   test_js:
     runs-on: ubuntu-latest
